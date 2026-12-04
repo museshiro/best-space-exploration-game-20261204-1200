@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LAYANG — Charting the Semburat Veil</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="space" width="1280" height="800"></canvas>
+
+<div id="hud" class="hidden">
+  <div id="hud-top-left">
+    <div id="hud-title">SSV LAYANG <span>// SEMBURAT VEIL SURVEY</span></div>
+    <div id="hud-mission">SURVEY <b id="mission-count">0 / 5</b> &nbsp;•&nbsp; ANOMALY <b id="mission-anomaly">UNDISCOVERED</b></div>
+    <div id="hud-clock">T+ <span id="clock">00:00</span> &nbsp;•&nbsp; SCORE <span id="score">0</span></div>
+  </div>
+
+  <div id="hud-top-right">
+    <div class="res-row"><span class="res-label">FERRUM</span><span class="res-value" id="res-ferrum">0</span></div>
+    <div class="res-row"><span class="res-label">HELIUM-3</span><span class="res-value" id="res-helium">0</span></div>
+    <div class="res-row"><span class="res-label">BIO SAMPLES</span><span class="res-value" id="res-bio">0</span></div>
+    <div class="res-row"><span class="res-label">RELICS</span><span class="res-value" id="res-relic">0</span></div>
+    <div class="bar-row"><span class="res-label">FUEL</span><div class="bar"><div id="bar-fuel" class="bar-fill fuel"></div></div><span class="bar-num" id="num-fuel">100</span></div>
+    <div class="bar-row"><span class="res-label">HULL</span><div class="bar"><div id="bar-hull" class="bar-fill hull"></div></div><span class="bar-num" id="num-hull">100</span></div>
+  </div>
+
+  <div id="hud-log">
+    <div id="log-title">DISCOVERY LOG</div>
+    <ul id="log-list"></ul>
+  </div>
+
+  <div id="hud-prompt"></div>
+  <div id="hud-hint">WASD / ARROWS thrust &nbsp;•&nbsp; CLICK set course &nbsp;•&nbsp; E scan / mine / dock &nbsp;•&nbsp; M sound &nbsp;•&nbsp; R restart</div>
+  <div id="hud-banner" class="hidden"></div>
+</div>
+
+<div id="title-screen">
+  <div class="title-inner">
+    <div class="title-kicker">A SURVEY OF THE UNCHARTED</div>
+    <h1>LAYANG</h1>
+    <div class="title-sub">Charting the Semburat Veil</div>
+    <p class="title-story">Year 2187. The survey ship <b>SSV Layang</b> crosses the Semburat Veil alone.
+      Five worlds wait uncharted. Somewhere past the Rinjani Belt, a signal repeats
+      a name no one has ever spoken: <i>Senja</i>. Survey every world, find the signal,
+      and bring the chart home.</p>
+    <div class="title-controls">
+      <div><b>WASD / ←↑→↓</b> thrust</div>
+      <div><b>CLICK</b> set autopilot course</div>
+      <div><b>E</b> scan planet · mine asteroid · dock &amp; refuel</div>
+      <div><b>M</b> sound &nbsp;·&nbsp; <b>R</b> restart</div>
+    </div>
+    <div class="title-go">CLICK OR PRESS ENTER TO LAUNCH</div>
+    <div class="title-foot">Fuel is finite. The Veil is not. Dock at Halimun Station to refuel.</div>
+  </div>
+</div>
+
+<div id="end-screen" class="hidden">
+  <div class="end-inner">
+    <div id="end-kicker" class="end-kicker">MISSION COMPLETE</div>
+    <h2 id="end-title">THE CHART IS FULL</h2>
+    <p id="end-story"></p>
+    <div id="end-stats"></div>
+    <div class="title-go">PRESS R TO FLY AGAIN</div>
+  </div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/ship.js"></script>
+<script src="js/render.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
